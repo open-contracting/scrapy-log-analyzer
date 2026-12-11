@@ -1,5 +1,6 @@
 import ast
 import datetime as dt
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -61,7 +62,9 @@ class ScrapyLogFile:
         """Return the output of `logparser <https://pypi.org/project/logparser/>`__."""
         if self._logparser is None:
             # `taillines=0` sets the 'tail' key to all lines, so we set it to 1.
-            self._logparser = parse(self.read(), headlines=0, taillines=1)
+            # logparser converts None to null, but not True and False, like Scrapy 2.20's `finish_reason_error`.
+            text = re.sub(r": (?:True|False)[,}]", lambda m: m[0].lower(), self.read())
+            self._logparser = parse(text, headlines=0, taillines=1)
 
         return self._logparser
 

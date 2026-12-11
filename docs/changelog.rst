@@ -14,6 +14,11 @@ Removed
 
 -  Drop support for Python 3.10.
 
+Fixed
+~~~~~
+
+-  Parse crawl statistics with boolean values, like Scrapy 2.20's ``finish_reason_error``. Otherwise, :meth:`~scrapyloganalyzer.ScrapyLogFile.is_finished` returns ``False``.
+
 0.0.6 (2026-09-04)
 ------------------
 

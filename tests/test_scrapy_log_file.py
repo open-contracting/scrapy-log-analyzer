@@ -128,6 +128,7 @@ def test_crawl_time(filename, expected):
         ("log_from_date1.log", True),
         ("log_sigint1.log", False),
         ("log_in_progress1.log", False),
+        ("log_boolean_statistic.log", True),
     ],
 )
 def test_is_finished(filename, expected):
