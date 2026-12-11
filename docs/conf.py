@@ -15,7 +15,7 @@ project = "Scrapy Log Analyzer"
 copyright = "2022, Open Contracting Partnership"
 author = "Open Contracting Partnership"
 
-version = "0.0.6"
+version = "0.0.7"
 release = version
 
 # -- General configuration ---------------------------------------------------
