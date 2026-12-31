@@ -162,6 +162,21 @@ def test_is_complete(filename, expected):
 
 
 @pytest.mark.parametrize(
+    ("arguments", "expected"),
+    [
+        ({"qs:year": "2024"}, False),
+        ({"qs:year": "", "qs:country": "CA"}, False),
+        ({"qs:year": None, "sample": False}, True),
+        ({"qs:year": None, "sample": True}, False),
+        ({"note": "qs:year", "other:qs:year": "2024", "qs_year": "2024"}, True),
+    ],
+)
+def test_is_complete_query_string_filters(arguments, expected):
+    text = f"2020-01-02 03:04:05 [demo] INFO: Spider arguments: {arguments!r}"
+    assert ScrapyLogFile("example.log", text=text).is_complete() is expected
+
+
+@pytest.mark.parametrize(
     ("filename", "expected"),
     [
         (

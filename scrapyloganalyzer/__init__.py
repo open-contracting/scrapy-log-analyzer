@@ -116,20 +116,11 @@ class ScrapyLogFile:
         return self._spider_arguments
 
     def is_complete(self) -> bool:
-        """Return whether the crawl collected a subset of the dataset, according to the log file."""
+        """Return whether the spider arguments leave the crawl unrestricted."""
         # See https://kingfisher-collect.readthedocs.io/en/latest/spiders.html#spider-arguments
+        filters = {"from_date", "until_date", "portal", "publisher", "system", "sample", "path"}
         return not any(
-            self.spider_arguments.get(arg)
-            for arg in (
-                "from_date",
-                "until_date",
-                "portal",
-                "publisher",
-                "system",
-                "sample",
-                "path",
-                "qs:",
-            )
+            value and (name in filters or name.startswith("qs:")) for name, value in self.spider_arguments.items()
         )
 
     def read(self):
