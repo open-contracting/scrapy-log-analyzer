@@ -161,6 +161,13 @@ def test_is_complete(filename, expected):
     assert ScrapyLogFile(path(filename)).is_complete() is expected
 
 
+@pytest.mark.parametrize(("value", "expected"), [("'2024'", False), ("None", True)])
+def test_is_complete_query_string(value, expected):
+    text = f"2026-01-01 00:00:00 [demo] INFO: Spider arguments: {{'qs:year': {value}}}"
+
+    assert ScrapyLogFile("demo.log", text=text).is_complete() is expected
+
+
 @pytest.mark.parametrize(
     ("filename", "expected"),
     [

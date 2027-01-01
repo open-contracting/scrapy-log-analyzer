@@ -1,6 +1,14 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+Fixed
+~~~~~
+
+-  :meth:`~scrapyloganalyzer.ScrapyLogFile.is_complete` returns ``False`` if the crawl was filtered by query string parameters (``qs:*`` spider arguments).
+
 0.0.7 (2026-12-11)
 ------------------
 
