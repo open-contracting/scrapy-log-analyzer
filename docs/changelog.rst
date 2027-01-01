@@ -22,12 +22,6 @@ Fixed
 0.0.6 (2026-09-04)
 ------------------
 
-Fixed
-~~~~~
-
--  :meth:`scrapyloganalyzer.ScrapyLogFile.item_counts`: Don't raise a ``SyntaxError`` if a logged dict contains a
-   value that isn't a Python literal, like a class.
-
 Added
 ~~~~~
 
@@ -37,6 +31,12 @@ Removed
 ~~~~~~~
 
 -  Drop support for Python 3.9.
+
+Fixed
+~~~~~
+
+-  :meth:`scrapyloganalyzer.ScrapyLogFile.item_counts`: Don't raise a ``SyntaxError`` if a logged dict contains a
+   value that isn't a Python literal, like a class.
 
 0.0.5 (2025-02-20)
 ------------------
